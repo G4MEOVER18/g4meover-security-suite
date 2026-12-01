@@ -44,16 +44,17 @@ def stream_process(args, timeout, *, cancelled=None, cwd=None):
 
     reader = threading.Thread(target=read, daemon=True)
     reader.start()
+    outcome = None
     try:
         while True:
             if cancelled():
-                yield "cancelled", None
+                outcome = ("cancelled", None)
                 break
             if time.monotonic() >= deadline:
-                yield "timeout", None
+                outcome = ("timeout", None)
                 break
             if eof.is_set() and events.empty() and proc.poll() is not None:
-                yield "exit", proc.returncode
+                outcome = ("exit", proc.returncode)
                 break
             try:
                 yield "line", events.get(timeout=min(0.05, max(0.001, deadline - time.monotonic())))
@@ -66,5 +67,7 @@ def stream_process(args, timeout, *, cancelled=None, cwd=None):
         try:
             proc.wait(timeout=2)
         except subprocess.TimeoutExpired:
-            pass
+            outcome = ("cleanup-error", None)
         reader.join(timeout=0.2)
+    if outcome is not None:
+        yield outcome

@@ -20,7 +20,7 @@
 
 Die **G4MEOVER Security Suite** vereint **27 Sicherheitsmodule** – offensiv *und* defensiv – unter einer einheitlichen, dunklen Oberfläche im **Catppuccin Mocha**-Design. Von der Reconnaissance über WLAN-Angriffe und Passwort-Cracking bis hin zu defensiven System-Audits, Forensik und automatischem Reporting: das komplette Pentest- und Hardening-Arsenal in einem Fenster.
 
-> **Neu in 2.x:** komplette **defensive Säule** – Hardening-, Konten-, Firewall- und AV/EDR-Audits, Privilege-Escalation- und Vuln-Checks, Integritäts-Monitor und Event-Log-Forensik. Alle Audit-Befunde fließen automatisch ins Reporting.
+> **Neu in 2.x:** komplette **defensive Säule** – Hardening-, Konten-, Firewall- und AV/EDR-Audits, Privilege-Escalation- und Vuln-Checks, Integritäts-Monitor und Event-Log-Forensik. Alle Audit-Befunde fliessen automatisch ins Reporting.
 
 ---
 
@@ -159,7 +159,7 @@ cp suite_config.example.json suite_config.json
 
 ## Disclaimer
 
-> Dieses Tool ist **ausschließlich für autorisierte Sicherheitstests, CTF-Challenges und Bildungszwecke** bestimmt. Die Nutzung gegen Systeme ohne ausdrückliche schriftliche Genehmigung ist illegal. Der Entwickler übernimmt keinerlei Haftung für Missbrauch.
+> Dieses Tool ist **ausschliesslich für autorisierte Sicherheitstests, CTF-Challenges und Bildungszwecke** bestimmt. Die Nutzung gegen Systeme ohne ausdrückliche schriftliche Genehmigung ist illegal. Der Entwickler übernimmt keinerlei Haftung für Missbrauch.
 
 ---
 
@@ -190,3 +190,10 @@ Wenn dir dieses Projekt gefällt, freue ich mich über einen Stern auf GitHub od
 **G4MEOVER Security Suite** · © 2025–2026 Yanis Ameseder · MIT-Lizenz
 
 </div>
+
+
+## Entwicklung und Dokumentation
+
+- [Gemeinsamer Entwicklungsplan und Architektur](docs/planung/MASTERPLAN.md)
+- [Wartungsstand und offene Abnahme](docs/maintenance/2026-12-stability.md)
+- [Meilenstein-Definitionen](docs/planung/meilensteine.json)
