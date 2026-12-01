@@ -368,24 +368,8 @@ class ReportingModule(BaseModule):
         self._rpt_preview.configure(state="disabled")
 
     def _md_to_html(self, md: str) -> str:
-        import re as _re
-        html = md
-        html = _re.sub(r"^# (.+)$",    r"<h1>\1</h1>",    html, flags=_re.M)
-        html = _re.sub(r"^## (.+)$",   r"<h2>\1</h2>",    html, flags=_re.M)
-        html = _re.sub(r"^### (.+)$",  r"<h3>\1</h3>",    html, flags=_re.M)
-        html = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html)
-        html = _re.sub(r"`(.+?)`",     r"<code>\1</code>",  html)
-        html = html.replace("\n", "<br>\n")
-        style = ("body{font-family:monospace;background:#1e1e2e;color:#cdd6f4;"
-                 "padding:2rem;max-width:900px;margin:auto}"
-                 "h1,h2,h3{color:#cba6f7}code{background:#313244;padding:2px 6px;"
-                 "border-radius:4px}strong{color:#f38ba8}"
-                 "table{border-collapse:collapse;width:100%}"
-                 "td,th{border:1px solid #45475a;padding:6px 12px;text-align:left}"
-                 "th{background:#313244;color:#cba6f7}"
-                 ".critical{color:#f38ba8}.high{color:#fab387}"
-                 ".medium{color:#f9e2af}.low{color:#a6e3a1}.info{color:#89dceb}")
-        return f"<html><head><meta charset='utf-8'><style>{style}</style></head><body>{html}</body></html>"
+        from utils.safe_report import render_report
+        return render_report(md)
 
     def _take_screenshot(self):
         from tkinter import filedialog
