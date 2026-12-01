@@ -16,3 +16,6 @@ This branch stabilizes the existing application; it does not replace it.
 - Move reusable defensive collectors and reporting interfaces into the future platform only after contract and regression tests. Preserve provenance and license.
 
 Main remains a separately maintained product. Migration requires review, parity tests, release notes, and rollback. No automatic retirement.
+
+## Second increment
+The common BaseModule runner now has a 600s default deadline and cooperative cancellation. Structured process events distinguish normal exit, timeout and cancellation; direct child termination is bounded. Module-specific subprocess paths, complete process-tree/container cleanup, UI shutdown and appropriate per-module deadline configuration still require review. Tests launch only synthetic local Python subprocesses.

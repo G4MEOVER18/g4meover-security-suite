@@ -57,7 +57,8 @@ class BaseModule(ttk.Frame):
         self._target_var = target_var       # globaler Ziel-Context
         self._activity_cb = activity_cb     # → Dashboard-Activity-Log
         self._tools = tools or {}           # tool_name → path
-        self._running_proc: subprocess.Popen | None = None
+        self._run_active = False
+        self._cancel_event = threading.Event()
         self._report_cb = None              # → ReportingModule.add_finding (lazy gesetzt)
         self._build()
 
@@ -140,8 +141,13 @@ class BaseModule(ttk.Frame):
     def _run_tool(self, cmd: list[str], cwd: str | None,
                   log_widget: tk.Text,
                   on_line=None, on_done=None,
-                  start_btn=None, stop_btn=None):
-        """Startet ein externes Tool in einem Background-Thread."""
+                  start_btn=None, stop_btn=None, *, timeout=600):
+        """Start one tool with a bounded deadline and cooperative cancellation."""
+        if self._run_active:
+            self._log(log_widget, "[!] Ein Lauf ist bereits aktiv.\n", "red")
+            return
+        self._run_active = True
+        self._cancel_event.clear()
         if start_btn:
             start_btn.configure(state="disabled")
         if stop_btn:
@@ -149,33 +155,37 @@ class BaseModule(ttk.Frame):
         self._log(log_widget, f"$ {' '.join(cmd)}\n\n", "cyan")
         threading.Thread(
             target=self._exec_tool,
-            args=(cmd, cwd, log_widget, on_line, on_done, start_btn, stop_btn),
+            args=(cmd, cwd, log_widget, on_line, on_done, start_btn, stop_btn, timeout),
             daemon=True
         ).start()
 
     def _exec_tool(self, cmd, cwd, log_widget,
-                   on_line, on_done, start_btn, stop_btn):
+                   on_line, on_done, start_btn, stop_btn, timeout):
+        from utils.process_control import stream_process
+        rc = -1
         try:
-            self._running_proc = subprocess.Popen(
-                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                text=True, cwd=cwd,
-                creationflags=subprocess.CREATE_NO_WINDOW,
-            )
-            for line in self._running_proc.stdout:
-                line = strip_ansi(line)
-                if not line.strip():
-                    continue
-                tag = self._auto_tag(line)
-                self.after(0, self._log, log_widget, line + "\n", tag)
-                if on_line:
-                    self.after(0, on_line, line)
-            self._running_proc.wait()
-            rc = self._running_proc.returncode
+            for kind, value in stream_process(
+                cmd, timeout, cwd=cwd, cancelled=self._cancel_event.is_set
+            ):
+                if kind == "line":
+                    line = strip_ansi(value)
+                    if line.strip():
+                        tag = self._auto_tag(line)
+                        self.after(0, self._log, log_widget, line + "\n", tag)
+                        if on_line:
+                            self.after(0, on_line, line)
+                elif kind == "exit":
+                    rc = value
+                elif kind == "timeout":
+                    rc = 124
+                    self.after(0, self._log, log_widget, "[!] Timeout\n", "red")
+                elif kind == "cancelled":
+                    rc = 130
+                    self.after(0, self._log, log_widget, "[!] Abbruch\n", "red")
         except Exception as e:
             self.after(0, self._log, log_widget, f"\n[!] {e}\n", "red")
-            rc = -1
         finally:
-            self._running_proc = None
+            self._run_active = False
             if start_btn:
                 self.after(0, start_btn.configure, {"state": "normal"})
             if stop_btn:
@@ -184,8 +194,8 @@ class BaseModule(ttk.Frame):
             self.after(0, on_done, rc)
 
     def _stop_tool(self):
-        if self._running_proc:
-            self._running_proc.terminate()
+        if self._run_active:
+            self._cancel_event.set()
 
     def _auto_tag(self, line: str) -> str | None:
         """Automatisches Farb-Tagging anhand von Schlüsselwörtern."""

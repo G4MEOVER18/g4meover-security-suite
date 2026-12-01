@@ -21,7 +21,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m pip install ruff
       - name: Block syntax and undefined-name errors in new utility
-        run: ruff check utils/safe_report.py tests --select E9,F63,F7,F82
+        run: ruff check utils/safe_report.py utils/process_control.py tests --select E9,F63,F7,F82
       - name: Legacy lint inventory (not yet blocking)
         continue-on-error: true
         run: ruff check . --output-format=github
