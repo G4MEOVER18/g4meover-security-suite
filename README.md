@@ -197,3 +197,18 @@ Wenn dir dieses Projekt gefällt, freue ich mich über einen Stern auf GitHub od
 - [Gemeinsamer Entwicklungsplan und Architektur](docs/planung/MASTERPLAN.md)
 - [Wartungsstand und offene Abnahme](docs/maintenance/2026-12-stability.md)
 - [Meilenstein-Definitionen](docs/planung/meilensteine.json)
+
+### Datenaustausch mit der G4MEOVER Security Platform
+
+Im Reporting-Register **Report generieren** über **Security Platform: JSON-Export mit Vorschau**
+eine eigene Sitzungsbezeichnung eingeben und die angezeigten Beobachtungen prüfen.
+Der Export enthält ausschliesslich Titel, deklarierte Risikostufe und Zeitangabe
+der vorhandenen Finding-Liste (1–100 Einträge), keine Beschreibung, Evidenz,
+Timeline, Rohbefehle oder Screenshots. Titel und Sitzungsnamen können dennoch
+vertrauliche Daten enthalten. Die Sitzungsbezeichnung ist keine bestätigte
+Host-Zuordnung. Bestehende Dateien werden nicht überschrieben.
+
+In der [Security Platform](https://github.com/G4MEOVER18/g4meover-security-platform)
+das Zielprojekt wählen und die JSON-Datei als Plattform-Beobachtungsformat
+importieren; erst explizit bestätigen. Keine Scanner werden aufgerufen und
+keine Findings automatisch verifiziert.
