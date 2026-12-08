@@ -1,23 +1,27 @@
-name: Python Lint
+name: Python Quality
 on:
   push:
-    branches: [main, master]
-    paths: ['**.py', '.github/workflows/python-lint.yml']
+    branches: [main, master, 'maintenance/**']
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  ruff:
-    runs-on: ubuntu-latest
+  quality:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Ruff installieren
-        run: pip install ruff
-      - name: Ruff Lint (Annotationen, nicht-blockierend)
-        run: ruff check . --output-format=github || true
-      - name: Syntax pruefen (py_compile)
-        run: python -m compileall -q . || true
+      - run: python -m compileall -q .
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install ruff
+      - name: Block syntax and undefined-name errors in new utility
+        run: ruff check utils/safe_report.py utils/process_control.py utils/observation_export.py tests --select E9,F63,F7,F82
+      - name: Legacy lint inventory (not yet blocking)
+        continue-on-error: true
+        run: ruff check . --output-format=github

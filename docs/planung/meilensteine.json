@@ -1,0 +1,26 @@
+[
+  {
+    "title": "M01 – Wartungsgrundlage",
+    "description": "Regressionstests, Windows-Abnahme und dokumentierte Grenzen."
+  },
+  {
+    "title": "M02 – Datenvertrag und Evidenz",
+    "description": "Projekttrennung, Herkunft und sichere Exporte."
+  },
+  {
+    "title": "M03 – Bedienoberfläche",
+    "description": "Übersicht, Projektwahl, Inventar und Befunde."
+  },
+  {
+    "title": "M04 – Defensive Modulparität",
+    "description": "Vergleichstests und kontrollierte Migration."
+  },
+  {
+    "title": "M05 – Laborbereitschaft",
+    "description": "Geführte Kompatibilitätsprüfung ohne Host-Schutzänderungen."
+  },
+  {
+    "title": "M06 – Releasequalität",
+    "description": "Reproduzierbare Builds, Installation und dokumentierte Freigabe."
+  }
+]

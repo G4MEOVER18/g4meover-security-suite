@@ -20,7 +20,7 @@
 
 Die **G4MEOVER Security Suite** vereint **27 Sicherheitsmodule** – offensiv *und* defensiv – unter einer einheitlichen, dunklen Oberfläche im **Catppuccin Mocha**-Design. Von der Reconnaissance über WLAN-Angriffe und Passwort-Cracking bis hin zu defensiven System-Audits, Forensik und automatischem Reporting: das komplette Pentest- und Hardening-Arsenal in einem Fenster.
 
-> **Neu in 2.x:** komplette **defensive Säule** – Hardening-, Konten-, Firewall- und AV/EDR-Audits, Privilege-Escalation- und Vuln-Checks, Integritäts-Monitor und Event-Log-Forensik. Alle Audit-Befunde fließen automatisch ins Reporting.
+> **Neu in 2.x:** komplette **defensive Säule** – Hardening-, Konten-, Firewall- und AV/EDR-Audits, Privilege-Escalation- und Vuln-Checks, Integritäts-Monitor und Event-Log-Forensik. Alle Audit-Befunde fliessen automatisch ins Reporting.
 
 ---
 
@@ -159,7 +159,7 @@ cp suite_config.example.json suite_config.json
 
 ## Disclaimer
 
-> Dieses Tool ist **ausschließlich für autorisierte Sicherheitstests, CTF-Challenges und Bildungszwecke** bestimmt. Die Nutzung gegen Systeme ohne ausdrückliche schriftliche Genehmigung ist illegal. Der Entwickler übernimmt keinerlei Haftung für Missbrauch.
+> Dieses Tool ist **ausschliesslich für autorisierte Sicherheitstests, CTF-Challenges und Bildungszwecke** bestimmt. Die Nutzung gegen Systeme ohne ausdrückliche schriftliche Genehmigung ist illegal. Der Entwickler übernimmt keinerlei Haftung für Missbrauch.
 
 ---
 
@@ -190,3 +190,25 @@ Wenn dir dieses Projekt gefällt, freue ich mich über einen Stern auf GitHub od
 **G4MEOVER Security Suite** · © 2025–2026 Yanis Ameseder · MIT-Lizenz
 
 </div>
+
+
+## Entwicklung und Dokumentation
+
+- [Gemeinsamer Entwicklungsplan und Architektur](docs/planung/MASTERPLAN.md)
+- [Wartungsstand und offene Abnahme](docs/maintenance/2026-12-stability.md)
+- [Meilenstein-Definitionen](docs/planung/meilensteine.json)
+
+### Datenaustausch mit der G4MEOVER Security Platform
+
+Im Reporting-Register **Report generieren** über **Security Platform: JSON-Export mit Vorschau**
+eine eigene Sitzungsbezeichnung eingeben und die angezeigten Beobachtungen prüfen.
+Der Export enthält ausschliesslich Titel, deklarierte Risikostufe und Zeitangabe
+der vorhandenen Finding-Liste (1–100 Einträge), keine Beschreibung, Evidenz,
+Timeline, Rohbefehle oder Screenshots. Titel und Sitzungsnamen können dennoch
+vertrauliche Daten enthalten. Die Sitzungsbezeichnung ist keine bestätigte
+Host-Zuordnung. Bestehende Dateien werden nicht überschrieben.
+
+In der [Security Platform](https://github.com/G4MEOVER18/g4meover-security-platform)
+das Zielprojekt wählen und die JSON-Datei als Plattform-Beobachtungsformat
+importieren; erst explizit bestätigen. Keine Scanner werden aufgerufen und
+keine Findings automatisch verifiziert.
