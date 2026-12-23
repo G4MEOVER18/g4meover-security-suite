@@ -2,6 +2,8 @@
 
 # G4MEOVER Security Suite
 
+> ***One Arsenal. Infinite Questions.***
+
 [![CI](https://github.com/G4MEOVER18/g4meover-security-suite/actions/workflows/python-lint.yml/badge.svg)](https://github.com/G4MEOVER18/g4meover-security-suite/actions/workflows/python-lint.yml)
 
 **All-in-One Security Suite für Windows · offensiv + defensiv · Python 3.12 · Catppuccin Mocha**
@@ -25,6 +27,8 @@ Die **G4MEOVER Security Suite** vereint **27 Sicherheitsmodule** – offensiv *u
 ---
 
 ## Funktionsübersicht
+
+> *Every Defence Begins with Doubt.*
 
 Die Module sind in thematische Kategorien gruppiert:
 
@@ -190,3 +194,7 @@ Wenn dir dieses Projekt gefällt, freue ich mich über einen Stern auf GitHub od
 **G4MEOVER Security Suite** · © 2025–2026 Yanis Ameseder · MIT-Lizenz
 
 </div>
+
+---
+
+<p align="center"><em>Security Without Illusions.</em></p>
